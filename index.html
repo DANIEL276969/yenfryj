@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yenfry Vargas | Entrenador de Voleibol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal: #1a3fbf;
+      --royal-deep: #0e2580;
+      --royal-mid: #2650d8;
+      --royal-light: #3a6af5;
+      --gold: #f0c040;
+      --gold-soft: #fad96b;
+      --white: #ffffff;
+      --off-white: #f0f4ff;
+      --text-dark: #0a1640;
+      --text-mid: #3a4a7a;
+      --text-light: #6b7cb5;
+      --surface: #e8edff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(14, 37, 128, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 64px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--white); letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(14,37,128,0.93) 0%, rgba(26,63,191,0.88) 50%, rgba(14,37,128,0.97) 100%),
+        url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-content { max-width: 680px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold); color: var(--royal-deep);
+      font-family: 'Oswald', sans-serif; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.05; color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--gold);
+      display: block;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.78); font-size: 1.05rem;
+      line-height: 1.7; max-width: 520px; margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--royal-deep);
+      font-family: 'Oswald', sans-serif; font-weight: 700;
+      font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 14px 32px; border-radius: 4px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(240,192,64,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,192,64,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5); color: var(--white);
+      font-family: 'Oswald', sans-serif; font-weight: 600;
+      font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 12px 28px; border-radius: 4px;
+      text-decoration: none; transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Oswald', sans-serif; font-size: 2.2rem;
+      font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .stat-label { color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.5px; margin-top: 2px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 6vw; }
+    .section-label {
+      display: inline-block;
+      color: var(--royal); font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.1; color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--royal); }
+    .section-intro {
+      color: var(--text-mid); font-size: 1rem; line-height: 1.7;
+      max-width: 580px; margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; border-radius: 6px;
+      object-fit: cover; height: 480px;
+      box-shadow: 0 20px 60px rgba(26,63,191,0.18);
+    }
+    .about-accent {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 160px; height: 160px;
+      background: var(--gold);
+      border-radius: 4px; z-index: -1;
+    }
+    .about-tag {
+      position: absolute; top: 20px; left: 20px;
+      background: var(--royal); color: var(--white);
+      font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 1px;
+      padding: 6px 14px; border-radius: 2px;
+    }
+    .about-text p {
+      color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem;
+    }
+    .about-chips {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem;
+    }
+    .chip {
+      background: var(--surface); color: var(--royal);
+      font-size: 0.8rem; font-weight: 600; padding: 6px 14px;
+      border-radius: 20px; border: 1.5px solid rgba(26,63,191,0.15);
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--off-white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 2rem;
+      border: 1.5px solid rgba(26,63,191,0.08);
+      box-shadow: 0 4px 24px rgba(26,63,191,0.06);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--royal-light), var(--gold));
+      opacity: 0; transition: opacity .25s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,63,191,0.14); border-color: rgba(26,63,191,0.2); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      font-size: 2.4rem; margin-bottom: 1.2rem; display: block;
+    }
+    .service-card h3 {
+      font-family: 'Oswald', sans-serif; font-size: 1.2rem;
+      font-weight: 700; color: var(--text-dark); margin-bottom: 0.7rem;
+    }
+    .service-card p {
+      color: var(--text-mid); font-size: 0.9rem; line-height: 1.7;
+    }
+    .service-badge {
+      display: inline-block; margin-top: 1.2rem;
+      background: var(--surface); color: var(--royal);
+      font-size: 0.75rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── VALUES ── */
+    .values {
+      background: linear-gradient(135deg, var(--royal-deep) 0%, var(--royal) 50%, var(--royal-mid) 100%);
+      position: relative; overflow: hidden;
+    }
+    .values::before {
+      content: '🏐';
+      position: absolute; right: -60px; top: -60px;
+      font-size: 18rem; opacity: 0.04; pointer-events: none;
+      transform: rotate(15deg);
+    }
+    .values .section-label { color: var(--gold-soft); }
+    .values .section-title { color: var(--white); }
+    .values .section-title span { color: var(--gold); }
+    .values .section-intro { color: rgba(255,255,255,0.7); }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .value-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 2rem;
+      transition: background .25s;
+    }
+    .value-card:hover { background: rgba(255,255,255,0.14); }
+    .value-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .value-card h3 {
+      font-family: 'Oswald', sans-serif; font-size: 1.15rem;
+      color: var(--gold); font-weight: 700; margin-bottom: 0.6rem;
+    }
+    .value-card p {
+      color: rgba(255,255,255,0.72); font-size: 0.9rem; line-height: 1.7;
+    }
+
+    /* ── SCHEDULE ── */
+    .schedule { background: var(--white); }
+    .schedule-card {
+      max-width: 720px;
+      background: linear-gradient(135deg, var(--royal-deep), var(--royal-mid));
+      border-radius: 12px; padding: 3rem;
+      color: var(--white); position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,63,191,0.28);
+    }
+    .schedule-card::after {
+      content: '📍';
+      position: absolute; right: 2rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem; opacity: 0.12; pointer-events: none;
+    }
+    .schedule-card h3 {
+      font-family: 'Oswald', sans-serif; font-size: 1.5rem;
+      color: var(--gold); margin-bottom: 1.8rem;
+    }
+    .schedule-row {
+      display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.2rem;
+    }
+    .schedule-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+    .schedule-row span { font-size: 1.05rem; }
+    .schedule-row strong { font-weight: 600; }
+    .map-note {
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.88rem; color: rgba(255,255,255,0.65);
+    }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--off-white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 6px; overflow: hidden;
+      position: relative;
+    }
+    .gallery-item:first-child {
+      grid-row: 1 / 3; grid-column: 1 / 2;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .4s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,37,128,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: linear-gradient(160deg, var(--royal-deep) 0%, var(--royal) 100%);
+      text-align: center;
+    }
+    .contact .section-label { color: var(--gold-soft); }
+    .contact .section-title { color: var(--white); }
+    .contact .section-title span { color: var(--gold); }
+    .contact .section-intro { color: rgba(255,255,255,0.7); margin-left: auto; margin-right: auto; }
+    .contact-grid {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 2rem 2.5rem;
+      min-width: 240px; transition: background .2s, transform .2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.16); transform: translateY(-4px); }
+    .contact-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .contact-card h4 {
+      font-family: 'Oswald', sans-serif; font-size: 0.75rem;
+      color: var(--gold-soft); letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .contact-card a {
+      color: var(--white); text-decoration: none; font-weight: 500;
+      font-size: 1rem; transition: color .2s;
+    }
+    .contact-card a:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--royal-deep);
+      padding: 1.8rem 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 2px solid rgba(240,192,64,0.3);
+    }
+    footer .logo-f {
+      font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+      color: var(--white); font-weight: 700;
+    }
+    footer .logo-f span { color: var(--gold); }
+    footer p { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img-wrap img { height: 320px; }
+      .about-accent { display: none; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-row: auto; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">YENFRY <span>VARGAS</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#values">Valores</a></li>
+      <li><a href="#schedule">Horarios</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">⚡ Entrenador Certificado de Voleibol</span>
+      <h1>
+        Transforma tu juego
+        <em>con disciplina y técnica</em>
+      </h1>
+      <p>
+        Entrenamiento personalizado, técnicas de ataque y defensa de alto nivel.
+        Cada sesión diseñada para sacar lo mejor de ti dentro y fuera de la cancha.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Contáctame ahora</a>
+        <a href="#services" class="btn-outline">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">34</div>
+          <div class="stat-label">Años de vida</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Compromiso</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+10</div>
+          <div class="stat-label">Años en el deporte</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <span class="about-tag">🏐 Entrenador Profesional</span>
+        <img
+          src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&q=80"
+          alt="Entrenamiento de voleibol"
+        />
+        <div class="about-accent"></div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">Sobre mí</span>
+        <h2 class="section-title">Yenfry José <span>Vargas</span></h2>
+        <p>
+          Soy entrenador de voleibol con una profunda pasión por el deporte y la formación
+          integral del deportista. Con 34 años y una trayectoria dedicada a este deporte,
+          combino la experiencia práctica con una sólida formación académica.
+        </p>
+        <p>
+          Actualmente estudio <strong>Entrenamiento Físico y Deportivo</strong>, lo que me
+          permite aplicar metodologías actualizadas y científicamente respaldadas en cada
+          sesión. Creo que el voleibol no solo forma atletas, sino personas con carácter,
+          resiliencia y espíritu de equipo.
+        </p>
+        <p>
+          Mi enfoque es siempre <strong>personalizado</strong>: entiendo que cada jugador
+          tiene su propio ritmo, fortalezas y áreas de mejora. Mi misión es acompañarte
+          en ese proceso con paciencia, exigencia y mucha dedicación.
+        </p>
+        <div class="about-chips">
+          <span class="chip">🎓 Est. Entrenamiento Deportivo</span>
+          <span class="chip">🏐 Técnica de Voleibol</span>
+          <span class="chip">💪 Entrenamiento Físico</span>
+          <span class="chip">🧠 Táctica de Juego</span>
+          <span class="chip">👥 Trabajo en Equipo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <span class="section-label">Lo que ofrezco</span>
+    <h2 class="section-title">Servicios <span>Especializados</span></h2>
+    <p class="section-intro">
+      Cada servicio está diseñado para potenciar tu rendimiento de forma progresiva,
+      con objetivos claros y metodología profesional.
+    </p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="service-icon">🎯</span>
+        <h3>Entrenamiento Personalizado</h3>
+        <p>
+          Sesiones individuales adaptadas a tu nivel, objetivos y disponibilidad.
+          Evaluación inicial, plan de trabajo y seguimiento continuo de tu progreso.
+        </p>
+        <span class="service-badge">Todas las edades</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🛡️</span>
+        <h3>Técnicas de Defensa</h3>
+        <p>
+          Aprende recepción, libero, bloqueo y posicionamiento defensivo. Trabajamos
+          la lectura del juego contrario y la reacción ante diferentes tipos de ataque.
+        </p>
+        <span class="service-badge">Técnica avanzada</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">⚡</span>
+        <h3>Técnicas de Ataque</h3>
+        <p>
+          Remates potentes, fintas, armado de juego y variantes de ataque. Trabajamos
+          la coordinación, el timing y la potencia para que seas decisivo en la cancha.
+        </p>
+        <span class="service-badge">Alto rendimiento</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">👥</span>
+        <h3>Entrenamiento Grupal</h3>
+        <p>
+          Clases colectivas para equipos y grupos. Dinámicas de juego, comunicación
+          entre jugadores y estrategias de equipo para competir a nivel local y regional.
+        </p>
+        <span class="service-badge">Equipos completos</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🏋️</span>
+        <h3>Preparación Física</h3>
+        <p>
+          Resistencia, fuerza explosiva, agilidad y flexibilidad específica para el
+          voleibol. Prevención de lesiones y optimización del rendimiento físico general.
+        </p>
+        <span class="service-badge">Acondicionamiento</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🧠</span>
+        <h3>Táctica y Estrategia</h3>
+        <p>
+          Análisis del juego, sistemas de rotación, comunicación en cancha y preparación
+          mental para la competencia. Formación integral del jugador inteligente.
+        </p>
+        <span class="service-badge">Mentalidad ganadora</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values" id="values">
+    <span class="section-label">Filosofía de trabajo</span>
+    <h2 class="section-title">Valores que <span>nos definen</span></h2>
+    <p class="section-intro">
+      El voleibol es mucho más que un deporte. Es una escuela de vida donde se forja
+      el carácter y se construyen hábitos que duran toda la existencia.
+    </p>
+    <div class="values-grid">
+
+      <div class="value-card">
+        <div class="value-icon">🔥</div>
+        <h3>Disciplina</h3>
+        <p>
+          La disciplina es la base de todo logro. Sin ella, el talento es solo
+          potencial desperdiciado. Cada entrenamiento es una oportunidad para
+          reforzar ese hábito fundamental.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">📈</div>
+        <h3>Constancia</h3>
+        <p>
+          Los grandes resultados no vienen de un día extraordinario, sino de días
+          ordinarios vividos con excelencia. La constancia es el puente entre
+          tus metas y tus logros.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Compromiso</h3>
+        <p>
+          Comprometerse con el proceso significa entender que hay etapas difíciles.
+          El compromiso transforma la adversidad en fortaleza y los errores en
+          aprendizaje valioso.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🏆</div>
+        <h3>Excelencia</h3>
+        <p>
+          No perseguimos la perfección, sino la mejora continua. Cada sesión
+          debe dejarte un paso más cerca de tu mejor versión como jugador
+          y como persona.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <span class="section-label">En la cancha</span>
+    <h2 class="section-title">El voleibol <span>en acción</span></h2>
+    <p class="section-intro">
+      La pasión, la técnica y el esfuerzo que ponemos en cada entrenamiento.
+    </p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1593781484081-c55162388e4e?w=800&q=80" alt="Voleibol entrenamiento" />
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&q=80" alt="Jugadores de voleibol" />
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=800&q=80" alt="Voleibol acción" />
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1576058952748-c2fbb7e9afe6?w=800&q=80" alt="Cancha de voleibol" />
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=800&q=80" alt="Voleibol playa" />
+        <div class="gallery-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule" id="schedule">
+    <span class="section-label">Dónde y cuándo</span>
+    <h2 class="section-title">Sede y <span>horarios</span></h2>
+    <p class="section-intro">
+      Los entrenamientos se realizan en un espacio deportivo adecuado para el desarrollo
+      técnico y físico de cada jugador.
+    </p>
+    <div class="schedule-card">
+      <h3>📅 Horario de entrenamiento</h3>
+      <div class="schedule-row">
+        <div class="schedule-dot"></div>
+        <span><strong>Sede:</strong> Colegio JOMAR</span>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-dot"></div>
+        <span><strong>Día:</strong> Todos los viernes</span>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-dot"></div>
+        <span><strong>Horario:</strong> 4:00 PM — 5:30 PM</span>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-dot"></div>
+        <span><strong>Modalidad:</strong> Presencial · Técnica y preparación física</span>
+      </div>
+      <div class="map-note">
+        🗺️ Para conocer la dirección exacta o coordinar sesiones adicionales,
+        comunícate directamente por WhatsApp o correo electrónico.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <span class="section-label">Hablemos</span>
+    <h2 class="section-title">¿Listo para <span>empezar</span>?</h2>
+    <p class="section-intro">
+      Da el primer paso hacia tu mejor versión. Estoy disponible para resolver
+      tus dudas y diseñar un plan de entrenamiento a tu medida.
+    </p>
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <div class="contact-card-icon">📱</div>
+        <h4>WhatsApp</h4>
+        <a href="https://wa.me/573006027937" target="_blank" rel="noopener">
+          300 602 7937
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <h4>Correo electrónico</h4>
+        <a href="mailto:oropezayenfry@gmail.com">
+          oropezayenfry@gmail.com
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <h4>Sede</h4>
+        <a href="#">Colegio JOMAR · Viernes 4–5:30 PM</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo-f">YENFRY <span>VARGAS</span> | Entrenador de Voleibol</div>
+    <p>© 2025 · Disciplina · Constancia · Compromiso</p>
+  </footer>
+
+</body>
+</html>
